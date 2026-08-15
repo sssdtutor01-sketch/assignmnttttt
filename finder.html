@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeacherPoint · Find a Subject, Skill or Language</title>
+  <link rel="stylesheet" href="finder.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="tp-header">
+    <div class="tp-logo">🎓 <span>TeacherPoint</span></div>
+    <p class="tp-tag">Find the perfect tutor — search across thousands of subjects, skills &amp; languages</p>
+  </header>
+
+  <main class="tp-main">
+    <!-- Stats -->
+    <section class="tp-stats" id="tpStats">
+      <div class="stat"><span class="num" id="statSubjects">0</span><span class="lbl">Subjects</span></div>
+      <div class="stat"><span class="num" id="statSkills">0</span><span class="lbl">Skills</span></div>
+      <div class="stat"><span class="num" id="statLanguages">0</span><span class="lbl">Languages</span></div>
+    </section>
+
+    <!-- Dynamic keyboard / autocomplete search -->
+    <section class="tp-search-wrap">
+      <div class="tp-tabs" id="tpTabs">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="subjects">📚 Subjects</button>
+        <button class="tab" data-cat="skills">🎯 Skills</button>
+        <button class="tab" data-cat="languages">🗣️ Languages</button>
+      </div>
+
+      <div class="tp-search" id="tpSearch">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" autocomplete="off" spellcheck="false"
+               placeholder="Type to search… e.g. Guitar, Class 10 Maths, French" />
+        <button class="clear-btn" id="clearBtn" aria-label="Clear" hidden>✕</button>
+        <ul class="tp-suggestions" id="suggestions" role="listbox"></ul>
+      </div>
+
+      <p class="tp-hint" id="resultHint">Start typing to see live suggestions…</p>
+
+      <!-- Selected chips -->
+      <div class="tp-chips" id="chips"></div>
+    </section>
+  </main>
+
+  <footer class="tp-footer">
+    <p>Demo autocomplete powered by a local dataset of <strong id="totalCount">0</strong> entries.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="finder.js"></script>
+</body>
+</html>
